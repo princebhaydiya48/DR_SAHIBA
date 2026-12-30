@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year, Dr. Sahiba ✨</title>
+<style>
+:root{--gold:#e8c77a;--ink:#09090d;--muted:#c9c4bb}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#34202a 0%,#151018 42%,#08080c 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:43px 43px}
+main{min-height:100vh;display:grid;place-items:center;padding:28px 16px;position:relative}
+.card{width:min(760px,100%);min-height:440px;padding:clamp(26px,6vw,58px);border:1px solid #b99a594d;border-radius:22px;background:linear-gradient(145deg,#17131bdc,#0d0c12ed);box-shadow:0 24px 90px #0009;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.eyebrow{font:12px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:24px}
+h1{font-size:clamp(2.2rem,8vw,4.8rem);line-height:1.08;font-weight:normal;margin:0 0 22px;color:#f7e6bd}
+h2{font-size:clamp(1.7rem,5vw,3rem);font-weight:normal;line-height:1.2;color:#f4dfb1;margin:0 0 24px}
+p{font-size:clamp(1.08rem,2.5vw,1.35rem);line-height:1.85;color:#eee9e2;margin:0;white-space:pre-line}
+button{margin-top:34px;border:1px solid var(--gold);border-radius:999px;padding:13px 27px;background:#e8c77a;color:#171018;font-weight:bold;letter-spacing:.5px;font-size:15px;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 25px #e8c77a44}
+.progress{font:11px Arial,sans-serif;color:#a9a1a5;letter-spacing:2px;margin-top:26px}
+.fade{animation:fade .55s ease both}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.heart{color:#e8a0a8}
+
+#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;margin:12px 0 4px}
+.gallery img{width:100%;height:clamp(145px,25vw,235px);object-fit:cover;border-radius:13px;border:1px solid #e8c77a88;box-shadow:0 8px 25px #0008}
+@media(max-width:520px){.gallery{grid-template-columns:1fr;max-width:300px}.gallery img{height:230px}}
+
+@media(max-width:480px){.card{min-height:520px}.eyebrow{letter-spacing:3px}}
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+<main><section class="card" aria-live="polite">
+<div class="eyebrow">A little something for you</div>
+<div id="content" class="fade">
+<h1>Hey there, my silly girl.</h1>
+<p>✨ I made this little corner of the internet just for you.</p>
+</div>
+<button id="next" onclick="nextPage()">Open it, Dr. Sahiba →</button>
+<div class="progress" id="progress">A NEW YEAR • A LITTLE NOTE</div>
+</section></main>
+<script>
+const pages = [
+{title:"I want to start this year with you.", text:""},
+{title:"A few of my favourite views. ✨", text:"Because a little page about you deserves a few pictures of you, idiot. ❤️", html:'<div class="gallery"><img src="photos/payal-1.jpeg" alt="Payal"><img src="photos/payal-2.jpeg" alt="Payal"><img src="photos/payal-3.jpeg" alt="Payal"></div>'},
+{title:"",text:"I am starting this year with you .. idiot..\n\nOut of all the people or friends I could have had as my best friend, my heart found you. I became yours and you became mine, and genuinely I am glad that this was you ... 🥹"},
+{title:"The little things.",text:"Now even the smallest things remind me of you .. your smile, your little habits, the way you talk.\n\nAnd even the time jab tumhare paas kuch hota nhi h kehne koo 🙈"},
+{title:"If my heart had to choose…",text:"Idk about the future or what it has in store, but I know one thing for sure. If I ever get the chance to choose someone to share my happiest moments with, to annoy with my silly talks, to care for on the worst day, and to love or be with when life gets difficult, my heart would choose you without a second thought. I wouldn't even need to think; my heart would say it out loud."},
+{title:"Stay close, idiot.",text:"Idiot, I want you to be clingy with me. I don't want space. I want you to text me, call me when you miss me, even after every five minutes. Call me just to breathe on the line, send me the selfies you almost delete, tell me about your day, the little things, the nothing things. I don't get tired of you at all. I just love when you stay close to me."},
+{title:"Abhi nahi, kabhi nahi.",text:"You know that I am not letting you go... abhi nahi, kabhi nhii. Forever and ever... and ever."},
+{title:"Your good days and your bad days.",text:"Tum jesa bologi me vesa ban ne ko tyaar hu kyuki…\n\nBeing your support is my biggest hope to smile. Not only in your good days, but your bad days too. Being your power will be my only purpose. Making you smile, never letting a tear hit.\n\nYour eyes are my only wish. Your dream is my dream now, your smile is my smile now. You are the reason I am happy. You are the reason I believe in dreams — not my dreams, but your dreams, even on my own."},
+{title:"You are ethereal. ✨",text:"When I am having conversations with you, I get the purest joy and happiness in my life. You are ethereal ✨️ idiot. You are beautiful, you are the best, and the perfect girl I have ever met in every way.\n\nSince the day you became my friend, you were the best person I ever met. And you know the reason.. 🙂‍↕️ After all, we became best friends. I am grateful that you are in my life. My life would have been a serious mess, or I would have screwed it up a long ago, without youu .."},
+{title:"My favourite person.",text:"You, my favourite person.. idiot. My heart aches when you are sad or upset. My brain thinks of you when I have nothing to do, or even when I do. I keep thinking whether that little fool is okay or not, whether she is happy.\n\nYour smile, your voice... everything.."},
+{title:"A little truth.",text:"I cannot even explain the duality 🙂‍↕️ of how precisely I care for you. The only fear I have is losing you, and the only one I check on.\n\nYour absence is the only sword that could hurt me. Unfortunately for you, I am very clingy. I hope you will continue to stay by my side through all the years ahead..."},
+{title:"Payal, you idiot. 🥹",text:"You are my best friend, my girl whom I want to be happy forever. 🥹 That is what will make me happy too. 😊\n\nHow I am with you is the first time I have experienced these things — being someone's best friend to this level and rooting for their success and happiness."},
+{title:"Please always believe this.",text:"You should always believe me when I say that you are the only one I want, because after your arrival in my messy life, I have started to enjoy my life.\n\nMerii chotti si life or chotte se dil me jha parents k alaawa kabhi koi aa nhi paya. Vha tum bhi hoo .. jiske liye mujhe sab krna h..\n\nThe words best friend and you mean a lot to me. You are my favourite human being in this world 🌎 You are my favourite girl and you are my favourite in all ways."},
+{title:"Even the silly fights.",text:"Talking to you, sharing with you, and even fighting with you (sometimes, but after that we become closer every time) makes me happy. Idk if you ever realise that, but yes, you make me happy.. idiot.."},
+{title:"You are worth it. ❤️",text:"I love you ❤️ more than you love me, because for me this little idiot is worth it. For me, you are worth every wait 🥹 every single time.\n\nCause in the end, it is us. Me and my best friend..."},
+{title:"One last thing…",text:"God .. I am crazy, ik. I have a lot to say and I don't even know what to say. But for today, this is all."},
+{title:"Happy New Year, Dr. Sahiba!",text:"I WISH YOU A VERYY HAPPY NEW YEAR MY FAVORITE PERSON.\n\nMY BESTFRIEND.. ✨️✨️\n\n<span class=\"heart\">With lots of love, always ❤️</span>"}
+];
+let index=0;
+function nextPage(){
+ const content=document.getElementById('content');
+ if(index>=pages.length){index=0;}
+ const page=pages[index++];
+ content.classList.remove('fade'); void content.offsetWidth; content.classList.add('fade');
+ content.innerHTML=(page.title?`<h2>${page.title}</h2>`:'')+(page.text?`<p>${page.text}</p>`:'')+(page.html||'');
+ document.getElementById('progress').textContent=`${index} / ${pages.length} • JUST FOR YOU`;
+ const btn=document.getElementById('next');
+ if(index===pages.length){btn.textContent='Read it again ↺';}
+ else if(index===1){btn.textContent='Next →';}
+ else{btn.textContent='Keep going →';}
+ if(index===pages.length){btn.onclick=()=>{index=0;location.reload();};}
+}
+
+const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');
+let sparks=[];
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+addEventListener('resize',resize);resize();
+function burst(){
+ const x=60+Math.random()*(innerWidth-120),y=45+Math.random()*innerHeight*.48;
+ const hue=38+Math.random()*28;
+ for(let i=0;i<55;i++){const a=Math.PI*2*i/55, speed=1.1+Math.random()*3.2;sparks.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:45+Math.random()*25,max:70,hue})}
+}
+let last=0;
+function animate(t){ctx.clearRect(0,0,innerWidth,innerHeight);if(t-last>850){burst();last=t}
+ sparks=sparks.filter(s=>s.life>0);for(const s of sparks){s.x+=s.vx;s.y+=s.vy;s.vy+=.018;s.vx*=.99;s.life--;ctx.globalAlpha=Math.max(0,s.life/s.max);ctx.fillStyle=`hsl(${s.hue},85%,72%)`;ctx.beginPath();ctx.arc(s.x,s.y,1.7,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(animate)}
+requestAnimationFrame(animate);
+
+</script>
+</body></html>
